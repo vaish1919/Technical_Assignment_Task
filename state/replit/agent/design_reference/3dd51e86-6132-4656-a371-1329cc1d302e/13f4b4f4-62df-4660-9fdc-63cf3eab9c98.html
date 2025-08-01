@@ -1,0 +1,1094 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Student Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#059669',
+                        accent: '#DC2626',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-slate-50 min-h-screen">
+
+    <!-- @COMPONENT: NavigationHeader -->
+    <header class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">EduManage</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button data-event="click:showSection" data-section="home" class="nav-link text-slate-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</button>
+                        <button data-event="click:showSection" data-section="admin-login" class="nav-link text-slate-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Admin</button>
+                        <button data-event="click:showSection" data-section="student-login" class="nav-link text-slate-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Student</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-slate-500 hover:text-slate-700">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- @COMPONENT: HomePage -->
+    <section id="home" class="section active">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Hero Section -->
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-slate-900 mb-4">Welcome to EduManage</h1>
+                <p class="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">A comprehensive student management system designed for educational institutions to streamline administration and enhance student experience.</p>
+                
+                <!-- Role Selection Cards -->
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+                    <!-- Admin Card -->
+                    <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow cursor-pointer" data-event="click:showSection" data-section="admin-login">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-user-tie text-3xl text-primary"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-slate-900 mb-4">Administrator</h3>
+                            <p class="text-slate-600 mb-6">Manage student registrations, permissions, and view comprehensive data analytics.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                                <li class="flex items-center justify-center"><i class="fas fa-check text-secondary mr-2"></i>Student Registration Management</li>
+                                <li class="flex items-center justify-center"><i class="fas fa-check text-secondary mr-2"></i>Permission Control</li>
+                                <li class="flex items-center justify-center"><i class="fas fa-check text-secondary mr-2"></i>Data Analytics</li>
+                            </ul>
+                            <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors font-medium">
+                                Admin Login
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Student Card -->
+                    <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow cursor-pointer" data-event="click:showSection" data-section="student-login">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-graduation-cap text-3xl text-secondary"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-slate-900 mb-4">Student</h3>
+                            <p class="text-slate-600 mb-6">Access your profile, update personal information, and manage your academic details.</p>
+                            <ul class="text-sm text-slate-500 space-y-2 mb-6">
+                                <li class="flex items-center justify-center"><i class="fas fa-check text-secondary mr-2"></i>Profile Management</li>
+                                <li class="flex items-center justify-center"><i class="fas fa-check text-secondary mr-2"></i>Personal Information</li>
+                                <li class="flex items-center justify-center"><i class="fas fa-check text-secondary mr-2"></i>Account Settings</li>
+                            </ul>
+                            <button class="bg-secondary text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-medium">
+                                Student Login
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
+                <h2 class="text-3xl font-bold text-center text-slate-900 mb-12">Key Features</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Secure Authentication</h3>
+                        <p class="text-slate-600">Advanced security measures with role-based access control.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-alt text-2xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Mobile Responsive</h3>
+                        <p class="text-slate-600">Optimized for all devices and screen sizes.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-bar text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Analytics Dashboard</h3>
+                        <p class="text-slate-600">Comprehensive reporting and data visualization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: AdminLogin -->
+    <section id="admin-login" class="section hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-tie text-3xl text-primary"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-900">Administrator Login</h2>
+                        <p class="text-slate-600 mt-2">Sign in to your admin account</p>
+                    </div>
+                    
+                    <form class="space-y-6" data-event="submit:handleAdminLogin">
+                        <div>
+                            <label for="admin-email" class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-slate-400"></i>
+                                </div>
+                                <input data-bind="adminLogin.email" type="email" id="admin-email" required 
+                                       class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                       placeholder="admin@example.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="admin-password" class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-slate-400"></i>
+                                </div>
+                                <input data-bind="adminLogin.password" type="password" id="admin-password" required 
+                                       class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                       placeholder="Enter your password">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input id="remember-admin" type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-slate-300 rounded">
+                                <label for="remember-admin" class="ml-2 block text-sm text-slate-700">Remember me</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-blue-800 focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors font-medium">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-6">
+                        <button data-event="click:showSection" data-section="home" class="text-sm text-slate-600 hover:text-primary">
+                            <i class="fas fa-arrow-left mr-1"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AdminLogin -->
+
+    <!-- @COMPONENT: AdminDashboard -->
+    <section id="admin-dashboard" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Admin Header -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-slate-900">Admin Dashboard</h1>
+                        <p class="text-slate-600">Welcome back, <span data-bind="admin.name">Administrator</span></p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button data-event="click:showSection" data-section="student-registration" 
+                                class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-medium">
+                            <i class="fas fa-plus mr-2"></i>Add Student
+                        </button>
+                        <button data-event="click:logout" class="text-slate-600 hover:text-accent">
+                            <i class="fas fa-sign-out-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-primary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">Total Students</p>
+                            <p class="text-2xl font-bold text-slate-900" data-bind="stats.totalStudents">234</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">Active Students</p>
+                            <p class="text-2xl font-bold text-slate-900" data-bind="stats.activeStudents">198</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-pause-circle text-yellow-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">Inactive Students</p>
+                            <p class="text-2xl font-bold text-slate-900" data-bind="stats.inactiveStudents">36</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">New This Month</p>
+                            <p class="text-2xl font-bold text-slate-900" data-bind="stats.newThisMonth">12</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200">
+                    <h2 class="text-xl font-semibold text-slate-900">Student Management</h2>
+                </div>
+                
+                <!-- Search and Filter Bar -->
+                <div class="px-6 py-4 border-b border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-slate-400"></i>
+                            </div>
+                            <input type="text" placeholder="Search students..." 
+                                   class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm">
+                        </div>
+                        <div class="flex space-x-2">
+                            <select class="border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                            <select class="border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option>All Genders</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Student</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Contact</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Gender</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200">
+                            <!-- @MAP: students.map(student => ( -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10">
+                                            <img data-mock-image="true" class="h-10 w-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Student avatar">
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-slate-900" data-bind="student.name">John Doe</div>
+                                            <div class="text-sm text-slate-500" data-bind="student.username">@johndoe</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-slate-900" data-bind="student.email">john@example.com</div>
+                                    <div class="text-sm text-slate-500" data-bind="student.mobile">+1 (555) 123-4567</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-slate-900" data-bind="student.gender">Male</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800" data-bind="student.status">
+                                        Active
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <div class="flex space-x-2">
+                                        <button data-event="click:toggleStatus" class="text-primary hover:text-blue-800">
+                                            <i class="fas fa-toggle-on"></i>
+                                        </button>
+                                        <button data-event="click:editStudent" class="text-slate-600 hover:text-slate-900">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button data-event="click:deleteStudent" class="text-accent hover:text-red-800">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10">
+                                            <img data-mock-image="true" class="h-10 w-10 rounded-full object-cover" src="https://pixabay.com/get/g2012b92084f918498029a995d8534159bf164cc8bbbf693b1775e368b6d8c3a4937ec4c782d7e6ab82edfd360c7502846a6f7e809eca09269bd8e75566071eb3_1280.jpg" alt="Student avatar">
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-slate-900" data-bind="student.name">Jane Smith</div>
+                                            <div class="text-sm text-slate-500" data-bind="student.username">@janesmith</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-slate-900" data-bind="student.email">jane@example.com</div>
+                                    <div class="text-sm text-slate-500" data-bind="student.mobile">+1 (555) 987-6543</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-slate-900" data-bind="student.gender">Female</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800" data-bind="student.status">
+                                        Inactive
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <div class="flex space-x-2">
+                                        <button data-event="click:toggleStatus" class="text-slate-400 hover:text-primary">
+                                            <i class="fas fa-toggle-off"></i>
+                                        </button>
+                                        <button data-event="click:editStudent" class="text-slate-600 hover:text-slate-900">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button data-event="click:deleteStudent" class="text-accent hover:text-red-800">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- @END_MAP )) -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-slate-200 sm:px-6">
+                    <div class="flex-1 flex justify-between sm:hidden">
+                        <button class="relative inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50">
+                            Previous
+                        </button>
+                        <button class="ml-3 relative inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50">
+                            Next
+                        </button>
+                    </div>
+                    <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-sm text-slate-700">
+                                Showing <span class="font-medium">1</span> to <span class="font-medium">10</span> of{' '}
+                                <span class="font-medium">97</span> results
+                            </p>
+                        </div>
+                        <div>
+                            <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                                <button class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-slate-300 bg-white text-sm font-medium text-slate-500 hover:bg-slate-50">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="bg-primary border-primary text-white relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                    1
+                                </button>
+                                <button class="bg-white border-slate-300 text-slate-500 hover:bg-slate-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                    2
+                                </button>
+                                <button class="bg-white border-slate-300 text-slate-500 hover:bg-slate-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                    3
+                                </button>
+                                <button class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-slate-300 bg-white text-sm font-medium text-slate-500 hover:bg-slate-50">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AdminDashboard -->
+
+    <!-- @COMPONENT: StudentRegistration -->
+    <section id="student-registration" class="section hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h1 class="text-3xl font-bold text-slate-900">Student Registration</h1>
+                        <button data-event="click:showSection" data-section="admin-dashboard" 
+                                class="text-slate-600 hover:text-slate-900">
+                            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                        </button>
+                    </div>
+                    <p class="text-slate-600">Add a new student to the system</p>
+                </div>
+                
+                <form class="space-y-8" data-event="submit:handleStudentRegistration">
+                    <!-- Profile Photo Upload -->
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <div class="w-32 h-32 mx-auto bg-slate-100 rounded-full flex items-center justify-center overflow-hidden">
+                                <img id="profile-preview" class="w-full h-full object-cover hidden" alt="Profile preview">
+                                <i class="fas fa-user text-4xl text-slate-400" id="profile-placeholder"></i>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <label class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 cursor-pointer transition-colors">
+                                <i class="fas fa-camera mr-2"></i>Upload Photo
+                                <input type="file" accept="image/*" class="hidden" data-bind="student.profilePhoto">
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="student-name" class="block text-sm font-medium text-slate-700 mb-2">Full Name *</label>
+                            <input data-bind="student.name" type="text" id="student-name" required 
+                                   class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                   placeholder="Enter full name">
+                        </div>
+                        
+                        <div>
+                            <label for="student-gender" class="block text-sm font-medium text-slate-700 mb-2">Gender *</label>
+                            <select data-bind="student.gender" id="student-gender" required 
+                                    class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="student-email" class="block text-sm font-medium text-slate-700 mb-2">Gmail Address *</label>
+                            <input data-bind="student.email" type="email" id="student-email" required 
+                                   class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                   placeholder="student@gmail.com">
+                        </div>
+                        
+                        <div>
+                            <label for="student-mobile" class="block text-sm font-medium text-slate-700 mb-2">Mobile Number *</label>
+                            <input data-bind="student.mobile" type="tel" id="student-mobile" required 
+                                   class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                   placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    
+                    <!-- Address -->
+                    <div>
+                        <label for="student-address" class="block text-sm font-medium text-slate-700 mb-2">Address *</label>
+                        <textarea data-bind="student.address" id="student-address" rows="3" required 
+                                  class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                  placeholder="Enter complete address"></textarea>
+                    </div>
+                    
+                    <!-- Login Credentials -->
+                    <div class="border-t border-slate-200 pt-8">
+                        <h3 class="text-lg font-medium text-slate-900 mb-4">Login Credentials</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="student-username" class="block text-sm font-medium text-slate-700 mb-2">Username *</label>
+                                <input data-bind="student.username" type="text" id="student-username" required 
+                                       class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                       placeholder="Choose a username">
+                            </div>
+                            
+                            <div>
+                                <label for="student-password" class="block text-sm font-medium text-slate-700 mb-2">Password *</label>
+                                <input data-bind="student.password" type="password" id="student-password" required 
+                                       class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
+                                       placeholder="Create a secure password">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status -->
+                    <div class="border-t border-slate-200 pt-8">
+                        <h3 class="text-lg font-medium text-slate-900 mb-4">Account Status</h3>
+                        <div class="flex items-center">
+                            <input data-bind="student.isActive" type="checkbox" id="student-active" checked 
+                                   class="h-4 w-4 text-primary focus:ring-primary border-slate-300 rounded">
+                            <label for="student-active" class="ml-2 block text-sm text-slate-700">
+                                Set account as active (student can login immediately)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" data-event="click:showSection" data-section="admin-dashboard"
+                                class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium">
+                            Cancel
+                        </button>
+                        <button type="submit" 
+                                class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-blue-800 transition-colors font-medium">
+                            <i class="fas fa-plus mr-2"></i>Register Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StudentRegistration -->
+
+    <!-- @COMPONENT: StudentLogin -->
+    <section id="student-login" class="section hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-graduation-cap text-3xl text-secondary"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-900">Student Login</h2>
+                        <p class="text-slate-600 mt-2">Sign in to your student account</p>
+                    </div>
+                    
+                    <form class="space-y-6" data-event="submit:handleStudentLogin">
+                        <div>
+                            <label for="student-login-username" class="block text-sm font-medium text-slate-700 mb-2">Username</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-slate-400"></i>
+                                </div>
+                                <input data-bind="studentLogin.username" type="text" id="student-login-username" required 
+                                       class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                       placeholder="Enter your username">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="student-login-password" class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-slate-400"></i>
+                                </div>
+                                <input data-bind="studentLogin.password" type="password" id="student-login-password" required 
+                                       class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                       placeholder="Enter your password">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input id="remember-student" type="checkbox" class="h-4 w-4 text-secondary focus:ring-secondary border-slate-300 rounded">
+                                <label for="remember-student" class="ml-2 block text-sm text-slate-700">Remember me</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-secondary text-white py-3 px-4 rounded-lg hover:bg-emerald-700 focus:ring-2 focus:ring-secondary focus:ring-offset-2 transition-colors font-medium">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-6">
+                        <button data-event="click:showSection" data-section="home" class="text-sm text-slate-600 hover:text-secondary">
+                            <i class="fas fa-arrow-left mr-1"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StudentLogin -->
+
+    <!-- @COMPONENT: StudentDashboard -->
+    <section id="student-dashboard" class="section hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Student Header -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <!-- Student profile photo with mock content -->
+                            <img data-mock-image="true" data-implementation="Use uploaded profile photo" 
+                                 class="h-16 w-16 rounded-full object-cover" 
+                                 src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" 
+                                 alt="Student profile">
+                        </div>
+                        <div class="ml-4">
+                            <h1 class="text-2xl font-bold text-slate-900" data-bind="student.name">John Doe</h1>
+                            <p class="text-slate-600" data-bind="student.username">@johndoe</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex items-center space-x-4">
+                        <button data-event="click:showSection" data-section="profile-edit" 
+                                class="bg-secondary text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors font-medium">
+                            <i class="fas fa-edit mr-2"></i>Edit Profile
+                        </button>
+                        <button data-event="click:logout" class="text-slate-600 hover:text-accent">
+                            <i class="fas fa-sign-out-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Information -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Personal Information Card -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-slate-900 mb-6">Personal Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-1">Full Name</label>
+                                <p class="text-slate-900" data-bind="student.name">John Doe</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-1">Gender</label>
+                                <p class="text-slate-900" data-bind="student.gender">Male</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-1">Email Address</label>
+                                <p class="text-slate-900" data-bind="student.email">john.doe@gmail.com</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-1">Mobile Number</label>
+                                <p class="text-slate-900" data-bind="student.mobile">+1 (555) 123-4567</p>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-slate-600 mb-1">Address</label>
+                                <p class="text-slate-900" data-bind="student.address">123 Main Street, Anytown, ST 12345, United States</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Status & Quick Stats -->
+                <div class="space-y-6">
+                    <!-- Account Status -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-slate-900 mb-4">Account Status</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">Status</span>
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800" data-bind="student.status">
+                                    Active
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">Member Since</span>
+                                <span class="text-sm text-slate-900" data-bind="student.memberSince">Jan 2024</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">Last Login</span>
+                                <span class="text-sm text-slate-900" data-bind="student.lastLogin">Today, 2:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-slate-900 mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <button data-event="click:showSection" data-section="profile-edit" 
+                                    class="w-full flex items-center px-4 py-3 text-left text-sm text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                                <i class="fas fa-edit text-secondary mr-3"></i>
+                                Edit Profile Information
+                            </button>
+                            <button data-event="click:changePassword" 
+                                    class="w-full flex items-center px-4 py-3 text-left text-sm text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                                <i class="fas fa-key text-secondary mr-3"></i>
+                                Change Password
+                            </button>
+                            <button data-event="click:downloadProfile" 
+                                    class="w-full flex items-center px-4 py-3 text-left text-sm text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                                <i class="fas fa-download text-secondary mr-3"></i>
+                                Download Profile PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StudentDashboard -->
+
+    <!-- @COMPONENT: ProfileEdit -->
+    <section id="profile-edit" class="section hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h1 class="text-3xl font-bold text-slate-900">Edit Profile</h1>
+                        <button data-event="click:showSection" data-section="student-dashboard" 
+                                class="text-slate-600 hover:text-slate-900">
+                            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                        </button>
+                    </div>
+                    <p class="text-slate-600">Update your personal information</p>
+                </div>
+                
+                <form class="space-y-8" data-event="submit:handleProfileUpdate">
+                    <!-- Profile Photo Update -->
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <div class="w-32 h-32 mx-auto bg-slate-100 rounded-full flex items-center justify-center overflow-hidden">
+                                <!-- Current profile photo with mock content -->
+                                <img data-mock-image="true" data-implementation="Current student profile photo" 
+                                     class="w-full h-full object-cover" 
+                                     src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" 
+                                     alt="Current profile">
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <label class="bg-secondary text-white px-4 py-2 rounded-lg hover:bg-emerald-700 cursor-pointer transition-colors">
+                                <i class="fas fa-camera mr-2"></i>Change Photo
+                                <input type="file" accept="image/*" class="hidden" data-bind="profileUpdate.photo">
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="edit-name" class="block text-sm font-medium text-slate-700 mb-2">Full Name *</label>
+                            <input data-bind="profileUpdate.name" type="text" id="edit-name" required 
+                                   class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                   value="John Doe">
+                        </div>
+                        
+                        <div>
+                            <label for="edit-gender" class="block text-sm font-medium text-slate-700 mb-2">Gender *</label>
+                            <select data-bind="profileUpdate.gender" id="edit-gender" required 
+                                    class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary">
+                                <option value="male" selected>Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="edit-email" class="block text-sm font-medium text-slate-700 mb-2">Gmail Address *</label>
+                            <input data-bind="profileUpdate.email" type="email" id="edit-email" required 
+                                   class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                   value="john.doe@gmail.com">
+                        </div>
+                        
+                        <div>
+                            <label for="edit-mobile" class="block text-sm font-medium text-slate-700 mb-2">Mobile Number *</label>
+                            <input data-bind="profileUpdate.mobile" type="tel" id="edit-mobile" required 
+                                   class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                   value="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    
+                    <!-- Address -->
+                    <div>
+                        <label for="edit-address" class="block text-sm font-medium text-slate-700 mb-2">Address *</label>
+                        <textarea data-bind="profileUpdate.address" id="edit-address" rows="3" required 
+                                  class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary">123 Main Street, Anytown, ST 12345, United States</textarea>
+                    </div>
+                    
+                    <!-- Change Password Section -->
+                    <div class="border-t border-slate-200 pt-8">
+                        <h3 class="text-lg font-medium text-slate-900 mb-4">Change Password (Optional)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="current-password" class="block text-sm font-medium text-slate-700 mb-2">Current Password</label>
+                                <input data-bind="profileUpdate.currentPassword" type="password" id="current-password" 
+                                       class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                       placeholder="Enter current password">
+                            </div>
+                            
+                            <div>
+                                <label for="new-password" class="block text-sm font-medium text-slate-700 mb-2">New Password</label>
+                                <input data-bind="profileUpdate.newPassword" type="password" id="new-password" 
+                                       class="block w-full px-3 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary" 
+                                       placeholder="Enter new password">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Buttons -->
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" data-event="click:showSection" data-section="student-dashboard"
+                                class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium">
+                            Cancel
+                        </button>
+                        <button type="submit" 
+                                class="px-6 py-3 bg-secondary text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium">
+                            <i class="fas fa-save mr-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ProfileEdit -->
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 bg-white border border-slate-200 rounded-lg shadow-lg p-4 transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <i id="toast-icon" class="fas fa-check-circle text-secondary"></i>
+            </div>
+            <div class="ml-3">
+                <p id="toast-message" class="text-sm font-medium text-slate-900">Operation completed successfully!</p>
+            </div>
+            <div class="ml-4 flex-shrink-0">
+                <button class="text-slate-400 hover:text-slate-500" onclick="hideToast()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        
+        (function() {
+            'use strict';
+            
+            // Section management
+            function showSection(sectionId) {
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    targetSection.classList.add('active');
+                }
+                
+                // Update navigation
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('text-primary', 'font-semibold');
+                    link.classList.add('text-slate-700');
+                });
+            }
+            
+            // Toast notification system
+            window.showToast = function(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const icon = document.getElementById('toast-icon');
+                const messageEl = document.getElementById('toast-message');
+                
+                // Set message
+                messageEl.textContent = message;
+                
+                // Set icon based on type
+                if (type === 'success') {
+                    icon.className = 'fas fa-check-circle text-secondary';
+                } else if (type === 'error') {
+                    icon.className = 'fas fa-exclamation-circle text-accent';
+                } else if (type === 'info') {
+                    icon.className = 'fas fa-info-circle text-primary';
+                }
+                
+                // Show toast
+                toast.classList.remove('translate-x-full');
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    hideToast();
+                }, 3000);
+            };
+            
+            window.hideToast = function() {
+                const toast = document.getElementById('toast');
+                toast.classList.add('translate-x-full');
+            };
+            
+            // Event delegation for dynamic interactions
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('[data-event]');
+                if (!target) return;
+                
+                const eventData = target.dataset.event;
+                const [eventType, handler] = eventData.split(':');
+                
+                if (eventType === 'click') {
+                    handleClickEvent(handler, target);
+                }
+            });
+            
+            function handleClickEvent(handler, element) {
+                switch (handler) {
+                    case 'showSection':
+                        const sectionId = element.dataset.section;
+                        showSection(sectionId);
+                        break;
+                        
+                    case 'logout':
+                        if (confirm('Are you sure you want to logout?')) {
+                            showToast('Logged out successfully');
+                            setTimeout(() => showSection('home'), 1000);
+                        }
+                        break;
+                        
+                    case 'toggleStatus':
+                        const icon = element.querySelector('i');
+                        if (icon.classList.contains('fa-toggle-on')) {
+                            icon.classList.remove('fa-toggle-on');
+                            icon.classList.add('fa-toggle-off');
+                            element.classList.remove('text-primary');
+                            element.classList.add('text-slate-400');
+                            showToast('Student deactivated', 'info');
+                        } else {
+                            icon.classList.remove('fa-toggle-off');
+                            icon.classList.add('fa-toggle-on');
+                            element.classList.remove('text-slate-400');
+                            element.classList.add('text-primary');
+                            showToast('Student activated', 'success');
+                        }
+                        break;
+                        
+                    case 'editStudent':
+                        showToast('Edit functionality would open student edit form', 'info');
+                        break;
+                        
+                    case 'deleteStudent':
+                        if (confirm('Are you sure you want to delete this student?')) {
+                            showToast('Student deleted successfully', 'success');
+                        }
+                        break;
+                        
+                    case 'changePassword':
+                        showToast('Password change form would open', 'info');
+                        break;
+                        
+                    case 'downloadProfile':
+                        showToast('Profile PDF download started', 'success');
+                        break;
+                        
+                    default:
+                        console.log('Unhandled click event:', handler);
+                }
+            }
+            
+            // Form submissions
+            document.addEventListener('submit', function(e) {
+                const form = e.target.closest('[data-event]');
+                if (!form) return;
+                
+                e.preventDefault();
+                
+                const eventData = form.dataset.event;
+                const [eventType, handler] = eventData.split(':');
+                
+                if (eventType === 'submit') {
+                    handleSubmitEvent(handler, form);
+                }
+            });
+            
+            function handleSubmitEvent(handler, form) {
+                switch (handler) {
+                    case 'handleAdminLogin':
+                        showToast('Logging in...', 'info');
+                        setTimeout(() => {
+                            showToast('Admin login successful!', 'success');
+                            showSection('admin-dashboard');
+                        }, 1000);
+                        break;
+                        
+                    case 'handleStudentLogin':
+                        showToast('Logging in...', 'info');
+                        setTimeout(() => {
+                            showToast('Student login successful!', 'success');
+                            showSection('student-dashboard');
+                        }, 1000);
+                        break;
+                        
+                    case 'handleStudentRegistration':
+                        showToast('Registering student...', 'info');
+                        setTimeout(() => {
+                            showToast('Student registered successfully!', 'success');
+                            form.reset();
+                            showSection('admin-dashboard');
+                        }, 1500);
+                        break;
+                        
+                    case 'handleProfileUpdate':
+                        showToast('Updating profile...', 'info');
+                        setTimeout(() => {
+                            showToast('Profile updated successfully!', 'success');
+                            showSection('student-dashboard');
+                        }, 1000);
+                        break;
+                        
+                    default:
+                        console.log('Unhandled submit event:', handler);
+                }
+            }
+            
+            // Profile photo preview
+            document.addEventListener('change', function(e) {
+                if (e.target.type === 'file' && e.target.accept === 'image/*') {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const preview = document.getElementById('profile-preview') || 
+                                          e.target.closest('form').querySelector('img');
+                            const placeholder = document.getElementById('profile-placeholder');
+                            
+                            if (preview) {
+                                preview.src = e.target.result;
+                                preview.classList.remove('hidden');
+                                if (placeholder) placeholder.classList.add('hidden');
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+            
+            // Mobile menu toggle
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.mobile-menu-btn')) {
+                    // Mobile menu functionality would be implemented here
+                    showToast('Mobile menu functionality', 'info');
+                }
+            });
+            
+            // Initialize
+            showSection('home');
+        })();
+    </script>
+</body>
+</html>
